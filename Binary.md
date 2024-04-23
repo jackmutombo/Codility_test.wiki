@@ -18,42 +18,42 @@ N is an integer within the range [1..2,147,483,647].
 
 Solution C#:
 
-using System;
-// you can also use other imports, for example:
-// using System.Collections.Generic;
+`using System;`
+`// you can also use other imports, for example:`
+`// using System.Collections.Generic;`
 
-// you can write to stdout for debugging purposes, e.g.
-// Console.WriteLine("this is a debug message");
+`// you can write to stdout for debugging purposes, e.g.`
+`// Console.WriteLine("this is a debug message");`
 
-class Solution {
-    public int solution(int N) {
-        // Implement your solution here
-        int result = 0;
+`class Solution {`
+    `public int solution(int N) {`
+        `// Implement your solution here`
+        `int result = 0;`
 
-        if (N < 1 || N > 2_147_483_647 ) return result;
+        `if (N < 1 || N > 2_147_483_647 ) return result;`
 
-        string binary = Convert.ToString(N, 2);
+        `string binary = Convert.ToString(N, 2);`
 
-        int count = 0;
-        bool switchCount = false;
+        `int count = 0;`
+        `bool switchCount = false;`
          
-        for(int i = 0; i < binary.Length; i++)
-        {
+        `for(int i = 0; i < binary.Length; i++)`
+        `{`
             
-            if (binary[i] == '0')
-            {
-                count++;
-            }
+            `if (binary[i] == '0')`
+            `{`
+                `count++;`
+            `}`
 
-            if (binary[i] == '1') 
-            {
-                switchCount = !switchCount;
-                result = Math.Max(result, count);
-                count = 0;
-            }
-        }
+            `if (binary[i] == '1') `
+            `{`
+                `switchCount = !switchCount;`
+                `result = Math.Max(result, count);`
+                `count = 0;`
+            `}`
+        `}`
 
-        return result;
-    }
-}
+        `return result;`
+    `}`
+`}`
 
